@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>生日快乐 </title>
+  <meta name="description" content="给最重要的人：生日快乐。" />
+  <style>
+    :root{
+      --bg1:#0b1020;
+      --bg2:#1b1140;
+      --card: rgba(255,255,255,.08);
+      --card2: rgba(255,255,255,.12);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.72);
+      --gold: rgba(255, 210, 120, .95);
+      --pink: rgba(255, 140, 210, .9);
+      --cyan: rgba(120, 240, 255, .85);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      color:var(--text);
+      font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",PingFang SC,Microsoft YaHei,Helvetica,Arial,sans-serif;
+      background:
+        radial-gradient(1200px 800px at 15% 20%, rgba(255,140,210,.25), transparent 55%),
+        radial-gradient(900px 600px at 85% 30%, rgba(120,240,255,.18), transparent 55%),
+        radial-gradient(1000px 900px at 40% 90%, rgba(255,210,120,.15), transparent 60%),
+        linear-gradient(160deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+    .wrap{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      position:relative;
+    }
+    .card{
+      width:min(720px, 100%);
+      background: linear-gradient(180deg, var(--card), rgba(255,255,255,.06));
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius:24px;
+      padding:28px 22px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.35);
+      backdrop-filter: blur(10px);
+      position:relative;
+      overflow:hidden;
+    }
+    .badge{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding:8px 12px;
+      border-radius:999px;
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.14);
+      font-size:13px;
+      color:var(--muted);
+      letter-spacing:.2px;
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size: clamp(30px, 4.2vw, 44px);
+      line-height:1.12;
+      letter-spacing:.4px;
+    }
+    .sub{
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height:1.7;
+    }
+    .msg{
+      background: linear-gradient(180deg, var(--card2), rgba(255,255,255,.06));
+      border:1px solid rgba(255,255,255,.14);
+      border-radius:18px;
+      padding:16px 14px;
+      line-height:1.8;
+      color: rgba(255,255,255,.9);
+      font-size: 16px;
+      position:relative;
+    }
+    .msg b{ color: var(--gold); font-weight:700; }
+    .row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:16px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .btns{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    button{
+      appearance:none;
+      border:0;
+      border-radius:14px;
+      padding:12px 14px;
+      font-size:14px;
+      color:var(--text);
+      cursor:pointer;
+      background: rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.16);
+      transition: transform .08s ease, background .2s ease, border-color .2s ease;
+      user-select:none;
+    }
+    button:hover{ background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.22); }
+    button:active{ transform: scale(.98); }
+    .primary{
+      background: linear-gradient(135deg, rgba(255,140,210,.35), rgba(120,240,255,.22));
+      border-color: rgba(255,255,255,.22);
+    }
+    .hint{
+      font-size:13px;
+      color:var(--muted);
+    }
+    .sig{
+      margin-top:14px;
+      color: rgba(255,255,255,.78);
+      font-size: 14px;
+    }
+    .sig span{
+      color: var(--pink);
+      font-weight:700;
+    }
+
+    /* confetti */
+    .confetti{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+    }
+    .p{
+      position:absolute;
+      width:10px;
+      height:14px;
+      border-radius:3px;
+      opacity:.9;
+      transform: translateY(-30px) rotate(0deg);
+      animation: fall linear forwards;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,.25));
+    }
+    @keyframes fall{
+      to{
+        transform: translateY(calc(100vh + 80px)) rotate(540deg);
+        opacity: 1;
+      }
+    }
+
+    /* gentle glow */
+    .glow{
+      position:absolute;
+      width:540px;
+      height:540px;
+      border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,140,210,.26), transparent 55%),
+                  radial-gradient(circle at 70% 70%, rgba(120,240,255,.18), transparent 58%);
+      filter: blur(18px);
+      right:-220px;
+      top:-260px;
+      opacity:.9;
+    }
+
+    /* small screens */
+    @media (max-width:420px){
+      .card{ padding:22px 16px; border-radius:20px; }
+      .msg{ font-size:15px; }
+      .row{ justify-content:flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="glow"></div>
+    <div class="card" role="main" aria-label="生日祝福页面">
+      <div class="badge"> 你一打开，我就想说一句</div>
+      <h1>生日快乐，<span id="name" style="color:var(--gold)">我的宝贝</span> </h1>
+      <p class="sub">
+        今天应该只属于你——被偏爱、被拥抱、被好好祝福。
+      </p>
+
+      <div class="msg" id="msg">
+        我承认我刚刚<b>迟到了</b>，也真的很抱歉。<br/>
+        但我想让你知道：你对我很重要，不是“今天重要”，是“每一天都重要”。<br/>
+        新的一岁，愿你永远有光、有热爱、有底气做自己。<br/>
+        如果你愿意，今天的快乐我想<b>用行动补回来</b>：一起吃顿喜欢的、拍张好看的、把不开心都丢掉。✨
+      </div>
+
+      <div class="row">
+        <div class="btns">
+          <button class="primary" id="boom">点我收生日礼花 </button>
+          <button id="more">再来一句甜的 </button>
+          <button id="copy">复制祝福文案</button>
+        </div>
+        <div class="hint" id="hint">（小提示：点一次礼花，会更有仪式感）</div>
+      </div>
+
+      <div class="sig">
+        —— 来自 <span id="from">那个很在乎你的人</span>
+      </div>
+
+      <div class="confetti" id="confetti"></div>
+    </div>
+  </div>
+
+  <script>
+    // ===== 你可以在这里改“她的称呼/你的署名” =====
+    // 例如：const GIRL_NAME = "小鹿"; const FROM_NAME = "Willie";
+    const GIRL_NAME = "宝宝";
+    const FROM_NAME = "爱你的人";
+
+    document.getElementById("name").textContent = GIRL_NAME;
+    document.getElementById("from").textContent = FROM_NAME;
+
+    const sweetLines = [
+      "你不用很懂事，你只要快乐就好。",
+      "我喜欢你不是因为你完美，而是因为你是你。",
+      "新的一岁：少一点委屈，多一点被偏爱。",
+      "你笑起来的时候，我的世界会亮一下。",
+      "把今天交给快乐，把我交给你。"
+    ];
+
+    function rand(min, max){ return Math.floor(Math.random()*(max-min+1))+min; }
+
+    function confettiBurst(count = 120){
+      const box = document.getElementById("confetti");
+      const colors = [
+        "rgba(255,140,210,.95)",
+        "rgba(120,240,255,.9)",
+        "rgba(255,210,120,.95)",
+        "rgba(255,255,255,.9)"
+      ];
+      const now = Date.now();
+      for(let i=0;i<count;i++){
+        const p = document.createElement("div");
+        p.className = "p";
+        const left = Math.random()*100;
+        const delay = Math.random()*0.25;
+        const dur = 2.8 + Math.random()*1.8;
+        const size = 7 + Math.random()*10;
+
+        p.style.left = left + "vw";
+        p.style.animationDelay = delay + "s";
+        p.style.animationDuration = dur + "s";
+        p.style.width = (size*0.7) + "px";
+        p.style.height = size + "px";
+        p.style.background = colors[rand(0, colors.length-1)];
+        p.style.top = "-20px";
+
+        box.appendChild(p);
+
+        // cleanup
+        setTimeout(()=>{ p.remove(); }, (dur + delay)*1000 + 300);
+      }
+      const hint = document.getElementById("hint");
+      hint.textContent = " 生日快乐！愿你天天开心、事事顺心。";
+    }
+
+    document.getElementById("boom").addEventListener("click", ()=>confettiBurst(160));
+
+    document.getElementById("more").addEventListener("click", ()=>{
+      const line = sweetLines[rand(0, sweetLines.length-1)];
+      const msg = document.getElementById("msg");
+      msg.innerHTML = msg.innerHTML + "<br/><b>再补一句：</b>" + line;
+    });
+
+    document.getElementById("copy").addEventListener("click", async ()=>{
+      const text =
+`生日快乐，${GIRL_NAME} 
+我刚刚迟到了，真的很抱歉。
+但你对我很重要，不是今天重要，是每一天都重要。
+新的一岁，愿你有光、有热爱、有底气做自己。
+—— ${FROM_NAME}`;
+      try{
+        await navigator.clipboard.writeText(text);
+        document.getElementById("hint").textContent = "已复制 ✅ 你可以粘贴发给她（或发朋友圈/小红书风格文案）";
+      }catch(e){
+        document.getElementById("hint").textContent = "复制失败了：你的浏览器可能不允许自动复制。你可以手动选中文案复制。";
+      }
+    });
+
+    // Auto: page load give a gentle burst (not too strong)
+    window.addEventListener("load", ()=>{ setTimeout(()=>confettiBurst(90), 450); });
+  </script>
+</body>
+</html>
+
